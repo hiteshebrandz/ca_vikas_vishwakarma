@@ -102,7 +102,8 @@
       }
     </script>
 <style>
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+        * { box-sizing: border-box; }
         .glass-card {
             background: rgba(255, 255, 255, 0.4);
             backdrop-filter: blur(20px);
@@ -132,16 +133,23 @@
             transition: width 0.3s ease;
         }
         .nav-link-underline:hover::after { width: 100%; }
+        @media (max-width: 767px) {
+            .glass-card:hover { transform: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .reveal, .glass-card, * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+        }
     </style>
 </head>
-<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden antialiased">
 <!-- Background Layer -->
 <div class="fixed inset-0 w-full h-full z-0 pointer-events-none opacity-20">
     {{DATA:SCREEN:SCREEN_2}}
 </div>
 <!-- Navigation Shell -->
 <header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
-<nav class="max-w-container-max mx-auto px-margin-desktop py-4 flex justify-between items-center">
+<nav class="max-w-container-max mx-auto px-margin-mobile sm:px-8 lg:px-margin-desktop py-4 flex justify-between items-center">
 <a class="font-headline-md text-headline-md text-primary tracking-tight" href="#">VGS &amp; COM</a>
 <div class="hidden md:flex gap-8 items-center">
 <a class="font-label-caps text-label-caps text-primary border-b-2 border-primary pb-1" href="#home">Home</a>
@@ -151,27 +159,36 @@
 <a class="ml-4 bg-primary text-on-primary px-6 py-2 rounded-lg font-label-caps text-label-caps hover:brightness-110 transition-all active:scale-95 shadow-md" href="#contact">Free Consultation</a>
 </div>
 <!-- Mobile Menu Toggle -->
-<button class="md:hidden text-primary">
-<span class="material-symbols-outlined">menu</span>
+<button id="mobile-menu-button" class="md:hidden text-primary flex items-center justify-center" aria-label="Toggle navigation" aria-expanded="false" type="button">
+<span id="mobile-menu-icon" class="material-symbols-outlined">menu</span>
 </button>
 </nav>
+<div id="mobile-menu" class="md:hidden hidden border-t border-outline-variant/30 bg-surface/95 backdrop-blur-xl">
+<div class="px-margin-mobile py-5 flex flex-col gap-4">
+<a class="font-label-caps text-label-caps text-primary" href="#home">Home</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#services">Expertise</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#about">About</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#contact">Contact</a>
+<a class="mt-2 bg-primary text-on-primary px-6 py-3 rounded-lg font-label-caps text-label-caps text-center hover:brightness-110 transition-all active:scale-95 shadow-md" href="#contact">Free Consultation</a>
+</div>
+</div>
 </header>
 <main class="relative z-10">
 <!-- Hero Section -->
-<section class="min-h-screen flex items-center px-margin-desktop max-w-container-max mx-auto pt-20" id="home">
-<div class="grid grid-cols-12 w-full">
+<section class="min-h-[100svh] flex items-center px-margin-mobile sm:px-8 lg:px-margin-desktop max-w-container-max mx-auto pt-28 pb-16 md:pt-32 md:pb-20 scroll-mt-24" id="home">
+<div class="grid grid-cols-12 w-full gap-y-10">
 <div class="col-span-12 md:col-span-8 reveal">
 <p class="font-label-caps text-label-caps text-primary mb-4 tracking-[0.2em]">ESTABLISHED AUTHORITY</p>
-<h1 class="font-display-lg text-display-lg md:text-display-lg text-primary mb-6 leading-tight">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6 leading-tight">
                         Simplifying Taxes, <br/>
 <span class="italic text-on-surface">Empowering Businesses.</span>
 </h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-10">
+<p class="font-body-lg text-body-md sm:text-body-lg text-on-surface-variant max-w-xl mb-8 sm:mb-10">
                         At VGS &amp; COM, we navigate the complexities of taxation and legal compliance so you can focus on what matters most—growth. Precision, transparency, and integrity in every transaction.
                     </p>
 <div class="flex flex-col sm:flex-row gap-4">
-<a class="bg-primary text-on-primary px-10 py-4 rounded-lg font-label-caps text-label-caps hover:shadow-lg transition-all text-center" href="#contact">Schedule Free Consultation</a>
-<a class="border border-primary text-primary px-10 py-4 rounded-lg font-label-caps text-label-caps hover:bg-primary/5 transition-all text-center" href="#services">Explore Services</a>
+<a class="w-full sm:w-auto bg-primary text-on-primary px-6 sm:px-10 py-4 rounded-lg font-label-caps text-label-caps hover:shadow-lg transition-all text-center" href="#contact">Schedule Free Consultation</a>
+<a class="w-full sm:w-auto border border-primary text-primary px-6 sm:px-10 py-4 rounded-lg font-label-caps text-label-caps hover:bg-primary/5 transition-all text-center" href="#services">Explore Services</a>
 </div>
 </div>
 <!-- Asymmetrical Metric -->
@@ -184,20 +201,20 @@
 </div>
 </section>
 <!-- Services Section -->
-<section class="py-section-gap px-margin-desktop max-w-container-max mx-auto" id="services">
-<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+<section class="py-16 md:py-24 lg:py-section-gap px-margin-mobile sm:px-8 lg:px-margin-desktop max-w-container-max mx-auto scroll-mt-24" id="services">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 md:mb-16 gap-6">
 <div class="reveal">
 <p class="font-label-caps text-label-caps text-primary mb-2">OUR SPECIALIZATION</p>
-<h2 class="font-headline-lg text-headline-lg text-on-surface">Integrated Legal &amp; Tax Solutions</h2>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Integrated Legal &amp; Tax Solutions</h2>
 </div>
 <p class="font-body-md text-body-md text-on-surface-variant max-w-md reveal" style="transition-delay: 100ms;">
                     Bespoke consultancy services tailored for entrepreneurs, individuals, and corporate entities looking for absolute regulatory clarity.
                 </p>
 </div>
 <!-- Bento-style Grid -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
 <!-- Service 1 -->
-<div class="glass-card p-8 col-span-1 lg:col-span-2 flex flex-col justify-between reveal">
+<div class="glass-card p-6 sm:p-8 col-span-1 lg:col-span-2 flex flex-col justify-between reveal">
 <span class="material-symbols-outlined text-primary text-4xl mb-6">receipt_long</span>
 <div>
 <h3 class="font-headline-md text-headline-md text-primary mb-2">GST Reg. &amp; Return</h3>
@@ -205,31 +222,31 @@
 </div>
 </div>
 <!-- Service 2 -->
-<div class="glass-card p-8 reveal" style="transition-delay: 100ms;">
+<div class="glass-card p-6 sm:p-8 reveal" style="transition-delay: 100ms;">
 <span class="material-symbols-outlined text-primary text-4xl mb-6">payments</span>
 <h3 class="font-label-caps text-label-caps text-primary mb-4">INCOME TAX (ITR)</h3>
 <p class="font-body-md text-on-surface-variant">Strategic tax planning and refund optimization for individuals and firms.</p>
 </div>
 <!-- Service 3 -->
-<div class="glass-card p-8 reveal" style="transition-delay: 200ms;">
+<div class="glass-card p-6 sm:p-8 reveal" style="transition-delay: 200ms;">
 <span class="material-symbols-outlined text-primary text-4xl mb-6">badge</span>
 <h3 class="font-label-caps text-label-caps text-primary mb-4">PF &amp; ESIC</h3>
 <p class="font-body-md text-on-surface-variant">Managing employee benefits and statutory social security compliances.</p>
 </div>
 <!-- Service 4 -->
-<div class="glass-card p-8 reveal" style="transition-delay: 300ms;">
+<div class="glass-card p-6 sm:p-8 reveal" style="transition-delay: 300ms;">
 <span class="material-symbols-outlined text-primary text-4xl mb-6">directions_car</span>
 <h3 class="font-label-caps text-label-caps text-primary mb-4">LIC. &amp; PASSPORT</h3>
 <p class="font-body-md text-on-surface-variant">Driving License renewals and Passport application assistance.</p>
 </div>
 <!-- Service 5 -->
-<div class="glass-card p-8 reveal" style="transition-delay: 400ms;">
+<div class="glass-card p-6 sm:p-8 reveal" style="transition-delay: 400ms;">
 <span class="material-symbols-outlined text-primary text-4xl mb-6">description</span>
 <h3 class="font-label-caps text-label-caps text-primary mb-4">GOVT. CERTIFICATES</h3>
 <p class="font-body-md text-on-surface-variant">Domicile, Income, and Caste certificates processed with efficiency.</p>
 </div>
 <!-- Service 6 -->
-<div class="glass-card p-8 col-span-1 lg:col-span-2 flex flex-col justify-between reveal" style="transition-delay: 500ms;">
+<div class="glass-card p-6 sm:p-8 col-span-1 lg:col-span-2 flex flex-col justify-between reveal" style="transition-delay: 500ms;">
 <span class="material-symbols-outlined text-primary text-4xl mb-6">storefront</span>
 <div>
 <h3 class="font-headline-md text-headline-md text-primary mb-2">Shop &amp; Food Licenses</h3>
@@ -237,25 +254,25 @@
 </div>
 </div>
 <!-- Service 7 -->
-<div class="glass-card p-8 reveal">
+<div class="glass-card p-6 sm:p-8 reveal">
 <span class="material-symbols-outlined text-primary text-4xl mb-6">corporate_fare</span>
 <h3 class="font-label-caps text-label-caps text-primary mb-4">UDYAM REG.</h3>
 <p class="font-body-md text-on-surface-variant">Udyog Adhar registration to unlock MSME benefits for your enterprise.</p>
 </div>
 <!-- Service 8 -->
-<div class="glass-card p-8 reveal">
+<div class="glass-card p-6 sm:p-8 reveal">
 <span class="material-symbols-outlined text-primary text-4xl mb-6">gavel</span>
 <h3 class="font-label-caps text-label-caps text-primary mb-4">GAZETTE &amp; RENT</h3>
 <p class="font-body-md text-on-surface-variant">Legally binding Rent Agreements and Official Gazette name changes.</p>
 </div>
 <!-- Service 9 -->
-<div class="glass-card p-8 reveal">
+<div class="glass-card p-6 sm:p-8 reveal">
 <span class="material-symbols-outlined text-primary text-4xl mb-6">favorite</span>
 <h3 class="font-label-caps text-label-caps text-primary mb-4">MARRIAGE &amp; PAN</h3>
 <p class="font-body-md text-on-surface-variant">Certification of marriage and PAN card issuance/corrections.</p>
 </div>
 <!-- Service 10 -->
-<div class="glass-card p-8 reveal">
+<div class="glass-card p-6 sm:p-8 reveal">
 <span class="material-symbols-outlined text-primary text-4xl mb-6">account_balance</span>
 <h3 class="font-label-caps text-label-caps text-primary mb-4">LOAN SOLUTIONS</h3>
 <p class="font-body-md text-on-surface-variant">Expert guidance for Home, Business, and Personal Loan procurement.</p>
@@ -263,19 +280,19 @@
 </div>
 </section>
 <!-- Founder Section -->
-<section class="py-section-gap bg-surface-container-low overflow-hidden" id="about">
-<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-12 items-center gap-12">
+<section class="py-16 md:py-24 lg:py-section-gap bg-surface-container-low overflow-hidden scroll-mt-24" id="about">
+<div class="max-w-container-max mx-auto px-margin-mobile sm:px-8 lg:px-margin-desktop grid grid-cols-12 items-center gap-10 lg:gap-12">
 <div class="col-span-12 lg:col-span-5 reveal">
 <div class="relative group">
 <div class="absolute -inset-4 border border-primary/20 rounded-xl group-hover:border-primary/50 transition-all"></div>
-<img class="w-full h-[600px] object-cover rounded-xl shadow-2xl transition-all duration-700" data-alt="Professional portrait of Vikas Vishwakarma" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLkK7jb3nf80wCTbzugGkNvvZ_yv7lyvxxKb0b97yk7EiWVIp0XUd4xFfax_sLJyC_TZGZ_X9RPri_G6yfI3lJ3ZEeoFZHxYHBm_ZhIYQsz4JniGFNaeGlsLLeV4rQuPW1aBaIg0uYikr_NTtP9fq0vqgHPh_eC_38Osdzh73bAQWiG8lmUgL0SLkn6rUXuUUQvtPap3ZNtP8CvFBY0nH7PCersweD3MBVTBsiCcT-GK9wQWkYoYuHxi0ubShjW7sEq8f1ApV4r5I"/>
+<img class="w-full h-[340px] sm:h-[460px] lg:h-[600px] object-cover rounded-xl shadow-2xl transition-all duration-700" data-alt="Professional portrait of Vikas Vishwakarma" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLkK7jb3nf80wCTbzugGkNvvZ_yv7lyvxxKb0b97yk7EiWVIp0XUd4xFfax_sLJyC_TZGZ_X9RPri_G6yfI3lJ3ZEeoFZHxYHBm_ZhIYQsz4JniGFNaeGlsLLeV4rQuPW1aBaIg0uYikr_NTtP9fq0vqgHPh_eC_38Osdzh73bAQWiG8lmUgL0SLkn6rUXuUUQvtPap3ZNtP8CvFBY0nH7PCersweD3MBVTBsiCcT-GK9wQWkYoYuHxi0ubShjW7sEq8f1ApV4r5I"/>
 </div>
 </div>
 <div class="col-span-12 lg:col-span-7 reveal" style="transition-delay: 200ms;">
 <p class="font-label-caps text-label-caps text-primary mb-4 tracking-[0.2em]">LEADERSHIP</p>
-<h2 class="font-headline-lg text-headline-lg text-on-surface mb-6">Vikas Vishwakarma</h2>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">Vikas Vishwakarma</h2>
 <p class="font-label-caps text-label-caps text-on-surface-variant mb-8 uppercase tracking-widest">— Founder &amp; CEO</p>
-<div class="space-y-6 font-body-lg text-on-surface-variant italic border-l-4 border-primary pl-8">
+<div class="space-y-6 font-body-md sm:font-body-lg text-on-surface-variant italic border-l-4 border-primary pl-5 sm:pl-8">
 <p>"Our philosophy is simple: complexity should never be a barrier to success. We act as the bridge between legal intricacies and entrepreneurial vision."</p>
 <p class="not-italic">With over two decades of navigating the Indian financial landscape, Vikas has built VGS &amp; COM on the pillars of absolute transparency and intellectual rigor. His expertise spans across intricate GST filings, corporate law, and individual tax planning.</p>
 </div>
@@ -283,37 +300,37 @@
 </div>
 </section>
 <!-- Contact Section -->
-<section class="py-section-gap px-margin-desktop max-w-container-max mx-auto" id="contact">
+<section class="py-16 md:py-24 lg:py-section-gap px-margin-mobile sm:px-8 lg:px-margin-desktop max-w-container-max mx-auto scroll-mt-24" id="contact">
 <div class="grid grid-cols-12 gap-12">
 <div class="col-span-12 lg:col-span-5 reveal">
-<h2 class="font-headline-lg text-headline-lg text-primary mb-6">Let's Secure Your Future.</h2>
-<p class="font-body-lg text-on-surface-variant mb-12">Visit our office in Thane for a personal consultation, or drop us a message to start your journey towards financial compliance.</p>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-6">Let's Secure Your Future.</h2>
+<p class="font-body-md sm:font-body-lg text-on-surface-variant mb-10 md:mb-12">Visit our office in Thane for a personal consultation, or drop us a message to start your journey towards financial compliance.</p>
 <div class="space-y-8">
-<div class="flex items-center gap-4">
+<div class="flex items-start gap-4">
 <span class="material-symbols-outlined text-primary text-3xl">location_on</span>
 <div>
 <p class="font-label-caps text-label-caps text-primary">OFFICE ADDRESS</p>
 <p class="font-body-md">Shop No. 07, Building Name, Thane, MH</p>
 </div>
 </div>
-<div class="flex items-center gap-4">
+<div class="flex items-start gap-4">
 <span class="material-symbols-outlined text-primary text-3xl">call</span>
 <div>
 <p class="font-label-caps text-label-caps text-primary">DIRECT LINE</p>
 <p class="font-body-md">+91 8097338601</p>
 </div>
 </div>
-<div class="flex items-center gap-4">
+<div class="flex items-start gap-4">
 <span class="material-symbols-outlined text-primary text-3xl">mail</span>
 <div>
 <p class="font-label-caps text-label-caps text-primary">EMAIL ENQUIRIES</p>
-<p class="font-body-md uppercase">VGS&amp;COM@GMAIL.COM</p>
+<p class="font-body-md uppercase break-all">VGS&amp;COM@GMAIL.COM</p>
 </div>
 </div>
 </div>
 </div>
 <div class="col-span-12 lg:col-span-7 reveal" style="transition-delay: 200ms;">
-<form class="glass-card p-10 space-y-6 shadow-xl">
+<form class="glass-card p-6 sm:p-8 lg:p-10 space-y-6 shadow-xl">
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 <div class="space-y-2">
 <label class="font-label-caps text-label-caps text-on-surface-variant">FULL NAME</label>
@@ -345,14 +362,14 @@
 </section>
 </main>
 <!-- Footer -->
-<footer class="bg-surface-container-lowest py-section-gap border-t border-outline-variant">
-<div class="max-w-container-max mx-auto px-margin-desktop">
+<footer class="bg-surface-container-lowest py-12 md:py-16 lg:py-section-gap border-t border-outline-variant">
+<div class="max-w-container-max mx-auto px-margin-mobile sm:px-8 lg:px-margin-desktop">
 <div class="flex flex-col md:flex-row justify-between items-start gap-12 mb-16">
 <div class="space-y-4">
 <h4 class="font-headline-md text-headline-md text-primary">VGS &amp; COM</h4>
 <p class="max-w-xs text-on-surface-variant">Professional Tax &amp; Legal Consultancy ensuring your business remains compliant and thriving in a complex regulatory world.</p>
 </div>
-<div class="grid grid-cols-2 md:grid-cols-3 gap-12">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 md:gap-12">
 <div class="space-y-4">
 <p class="font-label-caps text-label-caps text-primary">LINKS</p>
 <ul class="space-y-2 text-on-surface-variant">
@@ -372,7 +389,7 @@
 </div>
 </div>
 <div class="gold-line mb-8 opacity-40"></div>
-<div class="flex flex-col md:flex-row justify-between items-center gap-4 text-on-surface-variant font-label-caps text-label-caps">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-on-surface-variant font-label-caps text-label-caps">
 <p>© 2024 VGS &amp; COM. Precision in Tax &amp; Law.</p>
 <div class="flex gap-6">
 <span class="material-symbols-outlined hover:text-primary cursor-pointer transition-colors">verified</span>
@@ -383,11 +400,32 @@
 </div>
 </footer>
 <!-- WhatsApp Floating Action Button -->
-<a class="fixed bottom-10 right-10 z-[100] w-16 h-16 bg-[#25D366] rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform active:scale-95 group border-2 border-white" href="https://wa.me/918097338601" target="_blank">
-<svg fill="white" height="32" viewbox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.588-5.946 0-6.556 5.332-11.891 11.891-11.891 3.181 0 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.481 8.403 0 6.556-5.332 11.891-11.891 11.891-2.001 0-3.971-.51-5.713-1.472l-6.38 1.69zm6.308-4.101l.452.27c1.453.864 3.128 1.32 4.849 1.32 5.088 0 9.227-4.138 9.227-9.226 0-2.463-.959-4.779-2.7-6.521-1.741-1.741-4.058-2.7-6.521-2.7-5.088 0-9.226 4.138-9.226 9.226 0 1.932.6 3.816 1.735 5.404l.298.416-.995 3.636 3.73-.992zm10.201-5.75c-.279-.14-1.649-.814-1.905-.907-.256-.094-.442-.14-.628.14-.186.279-.721.907-.884 1.093-.163.186-.326.21-.605.07-.279-.14-1.18-.435-2.247-1.387-.83-.741-1.39-1.655-1.553-1.934-.163-.279-.017-.43.123-.569.126-.125.279-.326.419-.489.14-.163.186-.279.279-.465.093-.186.047-.349-.023-.489-.07-.14-.628-1.512-.86-2.07-.226-.544-.452-.47-.628-.479-.163-.008-.349-.01-.535-.01-.186 0-.489.07-.744.349-.256.279-.977.954-.977 2.327 0 1.373 1.001 2.699 1.14 2.885.14.186 1.968 3.006 4.768 4.211.666.287 1.186.459 1.59.588.669.213 1.278.183 1.759.111.536-.08 1.649-.674 1.882-1.326.233-.651.233-1.21.163-1.326-.07-.116-.256-.186-.535-.326z"></path></svg>
-<span class="absolute right-20 bg-primary text-white px-4 py-2 rounded-lg font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-xl">Chat with Vikas</span>
+<a class="fixed bottom-4 right-4 sm:bottom-10 sm:right-10 z-[100] w-14 h-14 sm:w-16 sm:h-16 bg-[#25D366] rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform active:scale-95 group border-2 border-white" href="https://wa.me/918097338601" target="_blank">
+<svg fill="white" class="w-7 h-7 sm:w-8 sm:h-8" height="32" viewbox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.588-5.946 0-6.556 5.332-11.891 11.891-11.891 3.181 0 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.481 8.403 0 6.556-5.332 11.891-11.891 11.891-2.001 0-3.971-.51-5.713-1.472l-6.38 1.69zm6.308-4.101l.452.27c1.453.864 3.128 1.32 4.849 1.32 5.088 0 9.227-4.138 9.227-9.226 0-2.463-.959-4.779-2.7-6.521-1.741-1.741-4.058-2.7-6.521-2.7-5.088 0-9.226 4.138-9.226 9.226 0 1.932.6 3.816 1.735 5.404l.298.416-.995 3.636 3.73-.992zm10.201-5.75c-.279-.14-1.649-.814-1.905-.907-.256-.094-.442-.14-.628.14-.186.279-.721.907-.884 1.093-.163.186-.326.21-.605.07-.279-.14-1.18-.435-2.247-1.387-.83-.741-1.39-1.655-1.553-1.934-.163-.279-.017-.43.123-.569.126-.125.279-.326.419-.489.14-.163.186-.279.279-.465.093-.186.047-.349-.023-.489-.07-.14-.628-1.512-.86-2.07-.226-.544-.452-.47-.628-.479-.163-.008-.349-.01-.535-.01-.186 0-.489.07-.744.349-.256.279-.977.954-.977 2.327 0 1.373 1.001 2.699 1.14 2.885.14.186 1.968 3.006 4.768 4.211.666.287 1.186.459 1.59.588.669.213 1.278.183 1.759.111.536-.08 1.649-.674 1.882-1.326.233-.651.233-1.21.163-1.326-.07-.116-.256-.186-.535-.326z"></path></svg>
+<span class="hidden sm:block absolute right-20 bg-primary text-white px-4 py-2 rounded-lg font-label-caps text-label-caps opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-xl">Chat with Vikas</span>
 </a>
 <script>
+
+        // Mobile navigation
+        const mobileMenuButton = document.querySelector('#mobile-menu-button');
+        const mobileMenu = document.querySelector('#mobile-menu');
+        const mobileMenuIcon = document.querySelector('#mobile-menu-icon');
+
+        mobileMenuButton?.addEventListener('click', () => {
+            const isOpen = !mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            mobileMenuButton.setAttribute('aria-expanded', String(!isOpen));
+            mobileMenuIcon.innerText = isOpen ? 'menu' : 'close';
+        });
+
+        mobileMenu?.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuButton?.setAttribute('aria-expanded', 'false');
+                if (mobileMenuIcon) mobileMenuIcon.innerText = 'menu';
+            });
+        });
+
         // Reveal on scroll animation
         const observerOptions = {
             threshold: 0.1
@@ -408,6 +446,7 @@
         const header = document.querySelector('header');
 
         window.addEventListener('scroll', () => {
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) return;
             const currentScroll = window.pageYOffset;
             if (currentScroll <= 0) {
                 header.classList.remove('translate-y-[-100%]');
