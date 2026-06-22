@@ -102,8 +102,12 @@
       }
     </script>
 <style>
-        html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+        html { scroll-behavior: smooth; scroll-padding-top: 96px; width: 100%; max-width: 100%; overflow-x: clip; }
         * { box-sizing: border-box; }
+        body { width: 100%; max-width: 100%; overflow-x: hidden; }
+        main, section, header, footer, nav, div, form { min-width: 0; }
+        img, svg, video, canvas { max-width: 100%; height: auto; }
+        input, select, textarea, button { max-width: 100%; min-width: 0; }
         .glass-card {
             background: rgba(255, 255, 255, 0.4);
             backdrop-filter: blur(20px);
@@ -142,16 +146,16 @@
         }
     </style>
 </head>
-<body class="bg-background text-on-surface font-body-md overflow-x-hidden antialiased">
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden antialiased max-w-full">
 <!-- Background Layer -->
-<div class="fixed inset-0 w-full h-full z-0 pointer-events-none opacity-20">
+<div class="fixed inset-0 w-full h-full z-0 pointer-events-none opacity-20 overflow-hidden">
     {{DATA:SCREEN:SCREEN_2}}
 </div>
 <!-- Navigation Shell -->
 <header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
 <nav class="max-w-container-max mx-auto px-margin-mobile sm:px-8 lg:px-margin-desktop py-4 flex justify-between items-center">
-<a class="font-headline-md text-headline-md text-primary tracking-tight" href="#">VGS &amp; COM</a>
-<div class="hidden md:flex gap-8 items-center">
+<a class="font-headline-md text-2xl sm:text-headline-md text-primary tracking-tight whitespace-nowrap" href="#">VGS &amp; COM</a>
+<div class="hidden lg:flex gap-8 items-center">
 <a class="font-label-caps text-label-caps text-primary border-b-2 border-primary pb-1" href="#home">Home</a>
 <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300 relative nav-link-underline" href="#services">Expertise</a>
 <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300 relative nav-link-underline" href="#about">About</a>
@@ -159,11 +163,11 @@
 <a class="ml-4 bg-primary text-on-primary px-6 py-2 rounded-lg font-label-caps text-label-caps hover:brightness-110 transition-all active:scale-95 shadow-md" href="#contact">Free Consultation</a>
 </div>
 <!-- Mobile Menu Toggle -->
-<button id="mobile-menu-button" class="md:hidden text-primary flex items-center justify-center" aria-label="Toggle navigation" aria-expanded="false" type="button">
+<button id="mobile-menu-button" class="lg:hidden text-primary flex items-center justify-center" aria-label="Toggle navigation" aria-expanded="false" type="button">
 <span id="mobile-menu-icon" class="material-symbols-outlined">menu</span>
 </button>
 </nav>
-<div id="mobile-menu" class="md:hidden hidden border-t border-outline-variant/30 bg-surface/95 backdrop-blur-xl">
+<div id="mobile-menu" class="lg:hidden hidden border-t border-outline-variant/30 bg-surface/95 backdrop-blur-xl">
 <div class="px-margin-mobile py-5 flex flex-col gap-4">
 <a class="font-label-caps text-label-caps text-primary" href="#home">Home</a>
 <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#services">Expertise</a>
@@ -176,8 +180,8 @@
 <main class="relative z-10">
 <!-- Hero Section -->
 <section class="min-h-[100svh] flex items-center px-margin-mobile sm:px-8 lg:px-margin-desktop max-w-container-max mx-auto pt-28 pb-16 md:pt-32 md:pb-20 scroll-mt-24" id="home">
-<div class="grid grid-cols-12 w-full gap-y-10">
-<div class="col-span-12 md:col-span-8 reveal">
+<div class="grid grid-cols-12 w-full gap-y-10 min-w-0">
+<div class="col-span-12 md:col-span-8 min-w-0 reveal">
 <p class="font-label-caps text-label-caps text-primary mb-4 tracking-[0.2em]">ESTABLISHED AUTHORITY</p>
 <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6 leading-tight">
                         Simplifying Taxes, <br/>
@@ -192,7 +196,7 @@
 </div>
 </div>
 <!-- Asymmetrical Metric -->
-<div class="hidden md:flex col-span-4 justify-end items-center reveal" style="transition-delay: 200ms;">
+<div class="hidden md:flex col-span-4 justify-end items-center min-w-0 reveal" style="transition-delay: 200ms;">
 <div class="text-right border-r-2 border-primary pr-8 py-12">
 <span class="font-headline-lg text-display-lg text-primary block leading-none">25+</span>
 <span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Years of Expertise</span>
@@ -212,9 +216,9 @@
                 </p>
 </div>
 <!-- Bento-style Grid -->
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6 min-w-0">
 <!-- Service 1 -->
-<div class="glass-card p-6 sm:p-8 col-span-1 lg:col-span-2 flex flex-col justify-between reveal">
+<div class="glass-card min-w-0 p-6 sm:p-8 col-span-1 lg:col-span-2 flex flex-col justify-between reveal">
 <span class="material-symbols-outlined text-primary text-4xl mb-6">receipt_long</span>
 <div>
 <h3 class="font-headline-md text-headline-md text-primary mb-2">GST Reg. &amp; Return</h3>
@@ -222,31 +226,31 @@
 </div>
 </div>
 <!-- Service 2 -->
-<div class="glass-card p-6 sm:p-8 reveal" style="transition-delay: 100ms;">
+<div class="glass-card min-w-0 p-6 sm:p-8 reveal" style="transition-delay: 100ms;">
 <span class="material-symbols-outlined text-primary text-4xl mb-6">payments</span>
 <h3 class="font-label-caps text-label-caps text-primary mb-4">INCOME TAX (ITR)</h3>
 <p class="font-body-md text-on-surface-variant">Strategic tax planning and refund optimization for individuals and firms.</p>
 </div>
 <!-- Service 3 -->
-<div class="glass-card p-6 sm:p-8 reveal" style="transition-delay: 200ms;">
+<div class="glass-card min-w-0 p-6 sm:p-8 reveal" style="transition-delay: 200ms;">
 <span class="material-symbols-outlined text-primary text-4xl mb-6">badge</span>
 <h3 class="font-label-caps text-label-caps text-primary mb-4">PF &amp; ESIC</h3>
 <p class="font-body-md text-on-surface-variant">Managing employee benefits and statutory social security compliances.</p>
 </div>
 <!-- Service 4 -->
-<div class="glass-card p-6 sm:p-8 reveal" style="transition-delay: 300ms;">
+<div class="glass-card min-w-0 p-6 sm:p-8 reveal" style="transition-delay: 300ms;">
 <span class="material-symbols-outlined text-primary text-4xl mb-6">directions_car</span>
 <h3 class="font-label-caps text-label-caps text-primary mb-4">LIC. &amp; PASSPORT</h3>
 <p class="font-body-md text-on-surface-variant">Driving License renewals and Passport application assistance.</p>
 </div>
 <!-- Service 5 -->
-<div class="glass-card p-6 sm:p-8 reveal" style="transition-delay: 400ms;">
+<div class="glass-card min-w-0 p-6 sm:p-8 reveal" style="transition-delay: 400ms;">
 <span class="material-symbols-outlined text-primary text-4xl mb-6">description</span>
 <h3 class="font-label-caps text-label-caps text-primary mb-4">GOVT. CERTIFICATES</h3>
 <p class="font-body-md text-on-surface-variant">Domicile, Income, and Caste certificates processed with efficiency.</p>
 </div>
 <!-- Service 6 -->
-<div class="glass-card p-6 sm:p-8 col-span-1 lg:col-span-2 flex flex-col justify-between reveal" style="transition-delay: 500ms;">
+<div class="glass-card min-w-0 p-6 sm:p-8 col-span-1 lg:col-span-2 flex flex-col justify-between reveal" style="transition-delay: 500ms;">
 <span class="material-symbols-outlined text-primary text-4xl mb-6">storefront</span>
 <div>
 <h3 class="font-headline-md text-headline-md text-primary mb-2">Shop &amp; Food Licenses</h3>
@@ -254,25 +258,25 @@
 </div>
 </div>
 <!-- Service 7 -->
-<div class="glass-card p-6 sm:p-8 reveal">
+<div class="glass-card min-w-0 p-6 sm:p-8 reveal">
 <span class="material-symbols-outlined text-primary text-4xl mb-6">corporate_fare</span>
 <h3 class="font-label-caps text-label-caps text-primary mb-4">UDYAM REG.</h3>
 <p class="font-body-md text-on-surface-variant">Udyog Adhar registration to unlock MSME benefits for your enterprise.</p>
 </div>
 <!-- Service 8 -->
-<div class="glass-card p-6 sm:p-8 reveal">
+<div class="glass-card min-w-0 p-6 sm:p-8 reveal">
 <span class="material-symbols-outlined text-primary text-4xl mb-6">gavel</span>
 <h3 class="font-label-caps text-label-caps text-primary mb-4">GAZETTE &amp; RENT</h3>
 <p class="font-body-md text-on-surface-variant">Legally binding Rent Agreements and Official Gazette name changes.</p>
 </div>
 <!-- Service 9 -->
-<div class="glass-card p-6 sm:p-8 reveal">
+<div class="glass-card min-w-0 p-6 sm:p-8 reveal">
 <span class="material-symbols-outlined text-primary text-4xl mb-6">favorite</span>
 <h3 class="font-label-caps text-label-caps text-primary mb-4">MARRIAGE &amp; PAN</h3>
 <p class="font-body-md text-on-surface-variant">Certification of marriage and PAN card issuance/corrections.</p>
 </div>
 <!-- Service 10 -->
-<div class="glass-card p-6 sm:p-8 reveal">
+<div class="glass-card min-w-0 p-6 sm:p-8 reveal">
 <span class="material-symbols-outlined text-primary text-4xl mb-6">account_balance</span>
 <h3 class="font-label-caps text-label-caps text-primary mb-4">LOAN SOLUTIONS</h3>
 <p class="font-body-md text-on-surface-variant">Expert guidance for Home, Business, and Personal Loan procurement.</p>
@@ -281,14 +285,14 @@
 </section>
 <!-- Founder Section -->
 <section class="py-16 md:py-24 lg:py-section-gap bg-surface-container-low overflow-hidden scroll-mt-24" id="about">
-<div class="max-w-container-max mx-auto px-margin-mobile sm:px-8 lg:px-margin-desktop grid grid-cols-12 items-center gap-10 lg:gap-12">
-<div class="col-span-12 lg:col-span-5 reveal">
+<div class="max-w-container-max mx-auto px-margin-mobile sm:px-8 lg:px-margin-desktop grid grid-cols-12 items-center gap-10 lg:gap-12 min-w-0">
+<div class="col-span-12 lg:col-span-5 min-w-0 reveal">
 <div class="relative group">
-<div class="absolute -inset-4 border border-primary/20 rounded-xl group-hover:border-primary/50 transition-all"></div>
+<div class="absolute -inset-2 sm:-inset-4 border border-primary/20 rounded-xl group-hover:border-primary/50 transition-all"></div>
 <img class="w-full h-[340px] sm:h-[460px] lg:h-[600px] object-cover rounded-xl shadow-2xl transition-all duration-700" data-alt="Professional portrait of Vikas Vishwakarma" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLkK7jb3nf80wCTbzugGkNvvZ_yv7lyvxxKb0b97yk7EiWVIp0XUd4xFfax_sLJyC_TZGZ_X9RPri_G6yfI3lJ3ZEeoFZHxYHBm_ZhIYQsz4JniGFNaeGlsLLeV4rQuPW1aBaIg0uYikr_NTtP9fq0vqgHPh_eC_38Osdzh73bAQWiG8lmUgL0SLkn6rUXuUUQvtPap3ZNtP8CvFBY0nH7PCersweD3MBVTBsiCcT-GK9wQWkYoYuHxi0ubShjW7sEq8f1ApV4r5I"/>
 </div>
 </div>
-<div class="col-span-12 lg:col-span-7 reveal" style="transition-delay: 200ms;">
+<div class="col-span-12 lg:col-span-7 min-w-0 reveal" style="transition-delay: 200ms;">
 <p class="font-label-caps text-label-caps text-primary mb-4 tracking-[0.2em]">LEADERSHIP</p>
 <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">Vikas Vishwakarma</h2>
 <p class="font-label-caps text-label-caps text-on-surface-variant mb-8 uppercase tracking-widest">— Founder &amp; CEO</p>
@@ -301,26 +305,26 @@
 </section>
 <!-- Contact Section -->
 <section class="py-16 md:py-24 lg:py-section-gap px-margin-mobile sm:px-8 lg:px-margin-desktop max-w-container-max mx-auto scroll-mt-24" id="contact">
-<div class="grid grid-cols-12 gap-12">
-<div class="col-span-12 lg:col-span-5 reveal">
+<div class="grid grid-cols-12 gap-10 lg:gap-12 min-w-0">
+<div class="col-span-12 lg:col-span-5 min-w-0 reveal">
 <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-6">Let's Secure Your Future.</h2>
 <p class="font-body-md sm:font-body-lg text-on-surface-variant mb-10 md:mb-12">Visit our office in Thane for a personal consultation, or drop us a message to start your journey towards financial compliance.</p>
 <div class="space-y-8">
-<div class="flex items-start gap-4">
+<div class="flex items-start gap-4 min-w-0">
 <span class="material-symbols-outlined text-primary text-3xl">location_on</span>
 <div>
 <p class="font-label-caps text-label-caps text-primary">OFFICE ADDRESS</p>
-<p class="font-body-md">Shop No. 07, Building Name, Thane, MH</p>
+<p class="font-body-md break-words">Shop No. 07, Building Name, Thane, MH</p>
 </div>
 </div>
-<div class="flex items-start gap-4">
+<div class="flex items-start gap-4 min-w-0">
 <span class="material-symbols-outlined text-primary text-3xl">call</span>
 <div>
 <p class="font-label-caps text-label-caps text-primary">DIRECT LINE</p>
 <p class="font-body-md">+91 8097338601</p>
 </div>
 </div>
-<div class="flex items-start gap-4">
+<div class="flex items-start gap-4 min-w-0">
 <span class="material-symbols-outlined text-primary text-3xl">mail</span>
 <div>
 <p class="font-label-caps text-label-caps text-primary">EMAIL ENQUIRIES</p>
@@ -329,21 +333,21 @@
 </div>
 </div>
 </div>
-<div class="col-span-12 lg:col-span-7 reveal" style="transition-delay: 200ms;">
-<form class="glass-card p-6 sm:p-8 lg:p-10 space-y-6 shadow-xl">
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="col-span-12 lg:col-span-7 min-w-0 reveal" style="transition-delay: 200ms;">
+<form class="glass-card min-w-0 p-6 sm:p-8 lg:p-10 space-y-6 shadow-xl">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 min-w-0">
 <div class="space-y-2">
 <label class="font-label-caps text-label-caps text-on-surface-variant">FULL NAME</label>
-<input class="w-full bg-white/50 border border-outline-variant/30 focus:border-primary focus:ring-0 rounded-lg py-4 px-4 text-on-surface placeholder:text-outline/50 transition-all" placeholder="John Doe" type="text"/>
+<input class="w-full min-w-0 bg-white/50 border border-outline-variant/30 focus:border-primary focus:ring-0 rounded-lg py-4 px-4 text-on-surface placeholder:text-outline/50 transition-all" placeholder="John Doe" type="text"/>
 </div>
 <div class="space-y-2">
 <label class="font-label-caps text-label-caps text-on-surface-variant">PHONE NUMBER</label>
-<input class="w-full bg-white/50 border border-outline-variant/30 focus:border-primary focus:ring-0 rounded-lg py-4 px-4 text-on-surface placeholder:text-outline/50 transition-all" placeholder="+91 XXXXX XXXXX" type="tel"/>
+<input class="w-full min-w-0 bg-white/50 border border-outline-variant/30 focus:border-primary focus:ring-0 rounded-lg py-4 px-4 text-on-surface placeholder:text-outline/50 transition-all" placeholder="+91 XXXXX XXXXX" type="tel"/>
 </div>
 </div>
 <div class="space-y-2">
 <label class="font-label-caps text-label-caps text-on-surface-variant">SELECT SERVICE</label>
-<select class="w-full bg-white/50 border border-outline-variant/30 focus:border-primary focus:ring-0 rounded-lg py-4 px-4 text-on-surface transition-all">
+<select class="w-full min-w-0 bg-white/50 border border-outline-variant/30 focus:border-primary focus:ring-0 rounded-lg py-4 px-4 text-on-surface transition-all">
 <option>GST Consultation</option>
 <option>Income Tax Filing</option>
 <option>Business Licensing</option>
@@ -353,9 +357,9 @@
 </div>
 <div class="space-y-2">
 <label class="font-label-caps text-label-caps text-on-surface-variant">MESSAGE</label>
-<textarea class="w-full bg-white/50 border border-outline-variant/30 focus:border-primary focus:ring-0 rounded-lg py-4 px-4 text-on-surface placeholder:text-outline/50 transition-all" placeholder="How can we assist you today?" rows="4"></textarea>
+<textarea class="w-full min-w-0 bg-white/50 border border-outline-variant/30 focus:border-primary focus:ring-0 rounded-lg py-4 px-4 text-on-surface placeholder:text-outline/50 transition-all" placeholder="How can we assist you today?" rows="4"></textarea>
 </div>
-<button class="w-full bg-primary text-on-primary py-5 font-label-caps text-label-caps rounded-lg hover:brightness-110 active:scale-[0.98] transition-all shadow-md" type="submit">Request Free Consultation</button>
+<button class="w-full min-w-0 bg-primary text-on-primary px-4 py-5 break-words font-label-caps text-label-caps rounded-lg hover:brightness-110 active:scale-[0.98] transition-all shadow-md" type="submit">Request Free Consultation</button>
 </form>
 </div>
 </div>
@@ -369,7 +373,7 @@
 <h4 class="font-headline-md text-headline-md text-primary">VGS &amp; COM</h4>
 <p class="max-w-xs text-on-surface-variant">Professional Tax &amp; Legal Consultancy ensuring your business remains compliant and thriving in a complex regulatory world.</p>
 </div>
-<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 md:gap-12">
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 md:gap-12 min-w-0">
 <div class="space-y-4">
 <p class="font-label-caps text-label-caps text-primary">LINKS</p>
 <ul class="space-y-2 text-on-surface-variant">
@@ -390,7 +394,7 @@
 </div>
 <div class="gold-line mb-8 opacity-40"></div>
 <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-on-surface-variant font-label-caps text-label-caps">
-<p>© 2024 VGS &amp; COM. Precision in Tax &amp; Law.</p>
+<p class="break-words">© 2024 VGS &amp; COM. Precision in Tax &amp; Law.</p>
 <div class="flex gap-6">
 <span class="material-symbols-outlined hover:text-primary cursor-pointer transition-colors">verified</span>
 <span class="material-symbols-outlined hover:text-primary cursor-pointer transition-colors">shield</span>
